@@ -32,7 +32,7 @@ export class YoutubeDownloader implements Idownloader {
       ]
       const env = {
         ...process.env,
-        PATH: `${extraPaths.join(':')}:${process.env.PATH ?? ''}`
+        PATH: `${extraPaths.join(path.delimiter)}${path.delimiter}${process.env.PATH ?? ''}`
       }
 
       const args = [

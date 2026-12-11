@@ -1,3 +1,5 @@
+import path from 'node:path'
+import os from 'node:os'
 import { createLogger, transports, format } from 'winston'
 
 const { combine, timestamp, printf, colorize, simple, json } = format
@@ -7,7 +9,7 @@ const devFormat = printf(({ level, message, timestamp }) => {
 })
 
 const isDevelopment = process.env.NODE_ENV === 'development'
-const fileName = isDevelopment ? `error.log` : `/tmp/error.log`
+const fileName = isDevelopment ? 'error.log' : path.join(os.tmpdir(), 'error.log')
 
 export const logger = createLogger({
   level: isDevelopment ? 'debug' : 'info',
